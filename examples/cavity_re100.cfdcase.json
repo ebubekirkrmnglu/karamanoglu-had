@@ -1,0 +1,102 @@
+{
+  "name": "cavity_re100",
+  "format_version": 1,
+  "mesh": {
+    "path": "cavity_re100.su2",
+    "format": "su2",
+    "sha256": "5df8e2521c8f58df1bcb8ee8629f62823087cc2748394f0bb77d668d4c7e63b7",
+    "n_points": 1681,
+    "n_cells": 1600,
+    "dim": 2,
+    "patches": [
+      "wall_bottom",
+      "wall_right",
+      "lid",
+      "wall_left"
+    ],
+    "scale": 1.0
+  },
+  "physics": {
+    "time": "steady",
+    "regime": "incompressible",
+    "turbulence": "laminar",
+    "energy": false
+  },
+  "material": {
+    "name": "water",
+    "kind": "liquid",
+    "eos": "constant_density",
+    "gas_constant": 287.058,
+    "density": 998.2,
+    "cp": 4182.0,
+    "viscosity_model": "constant",
+    "mu_const": 0.001003,
+    "mu_ref": 1.716e-05,
+    "T_ref": 273.15,
+    "S": 110.4,
+    "conductivity": 0.6
+  },
+  "boundary_conditions": {
+    "wall_bottom": {
+      "type": "wall_noslip",
+      "params": {}
+    },
+    "wall_right": {
+      "type": "wall_noslip",
+      "params": {}
+    },
+    "wall_left": {
+      "type": "wall_noslip",
+      "params": {}
+    },
+    "lid": {
+      "type": "wall_moving",
+      "params": {
+        "wall_velocity_x": 0.00100382,
+        "wall_velocity_y": 0.0
+      }
+    }
+  },
+  "reference": {
+    "area": 1.0,
+    "length": 1.0,
+    "velocity": 1.0,
+    "density": 1.225,
+    "moment_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "operating_pressure": 101325.0,
+    "flow_angle_deg": null,
+    "force_patches": [],
+    "auto": true
+  },
+  "solver": {
+    "incompressible": {
+      "coupling": "simplec",
+      "convection": "linear_upwind",
+      "alpha_u": 0.9,
+      "alpha_p": 0.9,
+      "max_iterations": 3000,
+      "residual_targets": {
+        "continuity": 1e-06,
+        "x-velocity": 1e-06,
+        "y-velocity": 1e-06
+      }
+    },
+    "initialization": {
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "pressure": 0.0
+    },
+    "reference_temperature": 288.15
+  },
+  "resources": {
+    "cores": 1
+  },
+  "results_meta": {},
+  "notes": ""
+}

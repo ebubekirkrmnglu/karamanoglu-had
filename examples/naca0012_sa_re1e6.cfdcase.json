@@ -1,0 +1,110 @@
+{
+  "name": "naca0012_sa_re1e6",
+  "format_version": 1,
+  "mesh": {
+    "path": "naca0012_sa_re1e6.su2",
+    "format": "su2",
+    "sha256": "2665030a93fd7a16f157789d8da6c66a16513f10d756215ea76cda451f19bb95",
+    "n_points": 18728,
+    "n_cells": 18432,
+    "dim": 2,
+    "patches": [
+      "airfoil",
+      "farfield",
+      "outlet"
+    ],
+    "scale": 1.0
+  },
+  "physics": {
+    "time": "steady",
+    "regime": "incompressible",
+    "turbulence": "spalart_allmaras",
+    "energy": false
+  },
+  "material": {
+    "name": "air",
+    "kind": "gas",
+    "eos": "ideal_gas",
+    "gas_constant": 287.058,
+    "density": 1.225,
+    "cp": 1004.68,
+    "viscosity_model": "sutherland",
+    "mu_const": 1.789e-05,
+    "mu_ref": 1.716e-05,
+    "T_ref": 273.15,
+    "S": 110.4,
+    "conductivity": 0.0257
+  },
+  "boundary_conditions": {
+    "airfoil": {
+      "type": "wall_noslip",
+      "params": {}
+    },
+    "farfield": {
+      "type": "farfield",
+      "params": {
+        "velocity_magnitude": 14.604,
+        "aoa": 0.06981317007977318,
+        "static_pressure_abs": 101325.0,
+        "nutilda_ratio": 3.0
+      }
+    },
+    "outlet": {
+      "type": "farfield",
+      "params": {
+        "velocity_magnitude": 14.604,
+        "aoa": 0.06981317007977318,
+        "static_pressure_abs": 101325.0,
+        "nutilda_ratio": 3.0
+      }
+    }
+  },
+  "reference": {
+    "area": 1.0,
+    "length": 1.0,
+    "velocity": 14.604,
+    "density": 1.225,
+    "moment_point": [
+      0.25,
+      0.0,
+      0.0
+    ],
+    "operating_pressure": 101325.0,
+    "flow_angle_deg": 4.0,
+    "force_patches": [],
+    "auto": true
+  },
+  "solver": {
+    "engine": "auto",
+    "incompressible": {
+      "coupling": "simple",
+      "convection": "limited_linear_upwind",
+      "alpha_u": 0.7,
+      "alpha_p": 0.3,
+      "max_iterations": 4000,
+      "residual_targets": {
+        "continuity": 1e-06,
+        "x-velocity": 1e-07,
+        "y-velocity": 1e-07,
+        "nuTilde": 1e-07
+      }
+    },
+    "initialization": {
+      "velocity": [
+        14.568425389994472,
+        1.0187235425592058
+      ],
+      "pressure": 0.0
+    },
+    "turbulence": {
+      "alpha_nt": 0.8
+    },
+    "force_every": 1,
+    "reference_temperature": 288.15
+  },
+  "resources": {
+    "cores": 1
+  },
+  "results_meta": {},
+  "notes": ""
+}
